@@ -836,12 +836,18 @@ function checkWarning(id) {
 			gTabs[id].warned = true;
 
 			// Send message to tab
-			let text = `Sites in Block Set ${set}`;
 			let setName = gOptions[`setName${set}`];
-			if (setName) {
-				text += ` (${setName})`;
+			let text;
+			if (browser.i18n.getMessage("localePath") === "/ja/") {
+				text = setName ? `ブロックセット ${set}（${setName}）` : `ブロックセット ${set}`;
+				text += ` のサイトはあと ${secsLeft} 秒でブロックされます。`;
+			} else {
+				text = `Sites in Block Set ${set}`;
+				if (setName) {
+					text += ` (${setName})`;
+				}
+				text += ` will be blocked in ${secsLeft} seconds.`;
 			}
-			text += ` will be blocked in ${secsLeft} seconds.`;
 			let message = {
 				type: "alert",
 				text: text
@@ -1495,7 +1501,8 @@ function discardRemainingTime() {
 // Open extension page (either create new tab or activate existing tab)
 //
 function openExtensionPage(url) {
-	let fullURL = browser.runtime.getURL(url);
+	let localizedURL = browser.i18n.getMessage("localePath") === "/ja/" ? "ja/" + url : url;
+	let fullURL = browser.runtime.getURL(localizedURL);
 
 	browser.tabs.query({ url: fullURL }).then(onGot, onError);
 
@@ -2007,7 +2014,7 @@ function onAlarm(alarmInfo) {
 
 async function createTicker() {
 	await browser.offscreen.createDocument({
-		url: browser.runtime.getURL("ticker.html"),
+		url: browser.runtime.getURL(browser.i18n.getMessage("localePath") === "/ja/" ? "ja/ticker.html" : "ticker.html"),
 		reasons: [ browser.offscreen.Reason.WORKERS ],
 		justification: "Ticker needs to run in offscreen document"
 	});

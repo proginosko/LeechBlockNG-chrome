@@ -1,0 +1,38 @@
+{
+  "extensionName": {
+    "message": "LeechBlock NG",
+    "description": "Name of the extension."
+  },
+  "extensionDescription": {
+    "message": "指定したサイトを、時間帯や利用時間の上限に応じてブロックする拡張機能です。",
+    "description": "Description of the extension."
+  },
+  "localePath": {
+    "message": "/ja/",
+    "description": "Path to localized files."
+  },
+  "optionsMenuItem": {
+    "message": "設定"
+  },
+  "lockdownMenuItem": {
+    "message": "強制ブロック"
+  },
+  "overrideMenuItem": {
+    "message": "一時解除"
+  },
+  "statisticsMenuItem": {
+    "message": "利用統計"
+  },
+  "addSiteMenuItem": {
+    "message": "サイトを追加"
+  },
+  "addSiteToBlockSetMenuItem": {
+    "message": "ブロックセットにサイトを追加"
+  },
+  "addPageMenuItem": {
+    "message": "ページを追加"
+  },
+  "addPageToBlockSetMenuItem": {
+    "message": "ブロックセットにページを追加"
+  }
+}

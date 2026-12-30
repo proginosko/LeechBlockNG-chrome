@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>LeechBlock の設定</title>
+		<link href="/jquery-ui/jquery-ui.min.css" rel="stylesheet">
+		<link href="/options.css" rel="stylesheet">
+		<link href="/icons/leechblock32.ico" rel="icon" type="image/x-icon">
+		<link href="/icons/leechblock32.ico" rel="shortcut icon" type="image/x-icon">
+		<link id="themeLink" rel="stylesheet">
+	</head>
+
+	<body>
+
+		<div id="form-container-options">
+
+			<form id="form" style="display: none;">
+
+				<div id="tabs">
+					<ul>
+						<li id="tabBlockSet1"><a href="#blockSet1"><span id="blockSetName1">ブロックセット 1</span></a></li>
+						<li id="tabGeneral"><a href="#paneGeneral">全般</a></li>
+						<li id="tabAbout"><a href="#paneAbout">LeechBlock について</a></li>
+					</ul>
+					<div id="blockSet1">
+						<p style="display: flex; justify-content: space-between;">
+							<button id="moveSetL1" type="button">← セットを左に移動</button>
+							<button id="simpOpts1" type="button">簡易設定を表示</button>
+							<button id="fullOpts1" type="button" style="display: none;">すべての設定を表示</button>
+							<button id="moveSetR1" type="button">セットを右に移動 →</button>
+						</p>
+						<fieldset>
+							<legend>ブロックするサイト</legend>
+							<p>
+								<em>ここでは、ブロックするサイトを指定します。</em>
+							</p>
+							<hr>
+							<p>
+								<label>このブロックセットの名前（省略可）：</label>
+							</p>
+							<p>
+								<input id="setName1" type="text" size="60">
+							</p>
+							<p>
+								<label>ブロックするサイトのドメイン名を1行に1つずつ入力してください：</label>
+							</p>
+							<p>
+								<textarea id="sites1" cols="60" rows="10" spellcheck="false" placeholder="somesite.com"></textarea>
+							</p>
+							<p>
+								<input id="sortSites1" type="checkbox">
+								<label for="sortSites1">サイト一覧を並べ替える</label>
+							</p>
+							<p>
+								<strong>ヒント：</strong>
+								使用方法： <code>*</code> または <code>**</code> を <a href="https://www.proginosko.com/leechblock/faq/wildcards/" target="_blank">ワイルドカード</a>、
+								<code>+</code> を先頭に付けて <a href="https://www.proginosko.com/leechblock/faq/exceptions/" target="_blank">例外サイト</a>、
+								<code>&gt;</code> を先頭に付けて <a href="https://www.proginosko.com/leechblock/faq/referrers/" target="_blank">参照元ページ</a>、<code>~</code> を先頭に付けて <a href="https://www.proginosko.com/leechblock/faq/keywords/" target="_blank">キーワード</a>。
+							</p>
+							<p>
+								<strong>ヒント：</strong>
+								ブロックに <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions" target="_blank">正規表現</a>を使う場合は <strong>詳細設定</strong> を参照してください。
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>ブロックする時間</legend>
+							<p>
+								<em>ここでは、サイトをブロックする時間を設定します。</em>
+							</p>
+							<hr>
+							<p>
+								<label>ブロックする時間帯を入力してください（省略可）：</label>
+							</p>
+							<p>
+								<input id="times1" type="text" size="60" placeholder="例: 0900-1230,1330-1700" title="時間帯を指定しない場合は空欄にしてください">
+								<button id="allDay1" type="button">終日</button>
+							</p>
+							<p>
+								<label>利用可能な時間の上限を設定してください（省略可）：</label>
+							</p>
+							<p>
+								<input id="limitMins1" type="text" size="4" title="利用時間の上限を設定しない場合は空欄にしてください">
+								分／期間：
+								<select id="limitPeriod1">
+									<option value="">&nbsp;</option>
+									<option value="300">5分</option>
+									<option value="600">10分</option>
+									<option value="900">15分</option>
+									<option value="1200">20分</option>
+									<option value="1800">30分</option>
+									<option value="3600">1時間（60分）</option>
+									<option value="5400">1時間30分（90分）</option>
+									<option value="7200">2時間</option>
+									<option value="10800">3時間</option>
+									<option value="14400">4時間</option>
+									<option value="21600">6時間</option>
+									<option value="28800">8時間</option>
+									<option value="43200">半日（12時間）</option>
+									<option value="86400">1日（24時間）</option>
+									<option value="172800">2日間</option>
+									<option value="259200">3日間</option>
+									<option value="345600">4日間</option>
+									<option value="604800">1週間（7日間）</option>
+									<option value="1209600">2週間（14日間）</option>
+									<option value="2592000">1か月（30日間）</option>
+									<option value="5184000">2か月（60日間）</option>
+									<option value="7776000">3か月（90日間）</option>
+								</select>
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								<input id="rollover1" type="checkbox">
+								<label for="rollover1">未使用の時間を繰り越す</label>
+							</p>
+							<p>
+								<input id="countFocus1" type="checkbox">
+								<label for="countFocus1">タブがアクティブなときだけ利用時間を計測する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="countAllowed1" type="checkbox">
+								<label for="countAllowed1">許可したサイト（例外）での利用時間も計測する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="countAudio1" type="checkbox">
+								<label for="countAudio1">タブで音声が再生されているときだけ利用時間を計測する</label>
+							</p>
+							<p>
+								<label>ブロック条件を選択してください：</label>
+								<select id="conjMode1">
+									<option>指定時間帯内、または利用時間上限に達したとき</option>
+									<option>指定時間帯内、かつ利用時間上限に達したとき</option>
+								</select>
+								&nbsp;&nbsp;<a href="https://www.proginosko.com/leechblock/faq/difference-or-and/" target="_blank">違いについて</a>
+							</p>
+							<p>
+								<label>ブロックする曜日を選択してください：</label>
+							</p>
+							<p id="days1">
+								<input id="day01" type="checkbox"><label for="day01">日</label>
+								&nbsp;
+								<input id="day11" type="checkbox"><label for="day11">月</label>
+								&nbsp;
+								<input id="day21" type="checkbox"><label for="day21">火</label>
+								&nbsp;
+								<input id="day31" type="checkbox"><label for="day31">水</label>
+								&nbsp;
+								<input id="day41" type="checkbox"><label for="day41">木</label>
+								&nbsp;
+								<input id="day51" type="checkbox"><label for="day51">金</label>
+								&nbsp;
+								<input id="day61" type="checkbox"><label for="day61">土</label>
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>ブロック方法</legend>
+							<p>
+								<em>ここでは、サイトをブロックする方法を設定します。</em>
+							</p>
+							<hr>
+							<p>
+								<label>ブロックしたときに表示するページのURLを入力してください：</label>
+							</p>
+							<p>
+								<input id="blockURL1" type="text" size="60" placeholder="http://somesite.com/somepage.html" title="ブロックされたページのURLを渡すには $U を使用します">
+							</p>
+							<p>
+								<label>標準ページ：</label>
+								<button id="defaultPage1" type="button">標準ブロック画面</button>
+								<button id="delayingPage1" type="button">待機画面</button>
+								<button id="passwordPage1" type="button">パスワード入力画面</button>
+								<button id="blankPage1" type="button">空白ページ</button>
+							</p>
+							<div id="passwordPageOpts1">
+								<p>
+									<label>パスワード入力画面の認証方法を選択してください：</label>
+								</p>
+								<p>
+									<select id="passwordRequire1">
+										<option value="0">このセット専用のパスワードを入力させる（以下を参照）</option>
+										<option value="1">一時解除用パスワードを入力させる</option>
+										<option value="2">設定画面へのアクセス用パスワードを入力させる</option>
+									</select>
+								</p>
+								<p>
+									<label>このセット専用のパスワード：</label>
+									<input id="passwordSetSpec1" type="password" size="40">
+								</p>
+							</div>
+							<p>
+								<label>ブロック画面に表示するメッセージ（省略可）：</label>
+							</p>
+							<p>
+								<textarea id="customMsg1" cols="60" rows="4" placeholder="例: 仕事に戻りましょう！"></textarea>
+							</p>
+							<hr>
+							<p class="simplifiable">
+								<label>ブロックするタブ：</label>
+								<select id="incogMode1">
+									<option value="0">通常タブとシークレットタブの両方</option>
+									<option value="1">通常タブのみ</option>
+									<option value="2">シークレットタブのみ</option>
+								</select>
+							</p>
+							<p class="simplifiable">
+								<label>ブロックするタブ：</label>
+								<select id="activeTabMode1">
+									<option value="0">アクティブなタブと非アクティブなタブの両方</option>
+									<option value="1">アクティブなタブのみ</option>
+									<option value="2">非アクティブなタブのみ</option>
+								</select>
+							</p>
+							<p class="simplifiable">
+								<input id="applyFilter1" type="checkbox">
+								<label for="applyFilter1">ブロック画面の代わりにフィルターを適用：</label>
+								<select id="filterName1">
+									<option>なし</option>
+									<option>ぼかし（1px）</option>
+									<option>ぼかし（2px）</option>
+									<option>ぼかし（4px）</option>
+									<option>ぼかし（8px）</option>
+									<option>ぼかし（16px）</option>
+									<option>ぼかし（32px）</option>
+									<option>薄く表示（80%）</option>
+									<option>薄く表示（90%）</option>
+									<option>薄く表示（100%）</option>
+									<option>グレースケール</option>
+									<option>色を反転</option>
+									<option>セピア</option>
+									<option>カスタム</option>
+								</select>
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								<input id="filterMute1" type="checkbox">
+								<label for="filterMute1">フィルター適用時にタブをミュートする</label>
+							</p>
+							<p class="simplifiable">
+								カスタムフィルターのCSSプロパティ：
+								<input id="filterCustom1" type="text" size="25" placeholder="例: grayscale(50%)">
+								&nbsp;&nbsp;<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter" target="_blank">入力できる内容は？</a>
+							</p>
+							<p>
+								<input id="closeTab1" type="checkbox">
+								<label for="closeTab1">ブロック画面を表示せずタブを閉じる</label>
+							</p>
+							<p>
+								<input id="activeBlock1" type="checkbox">
+								<label for="activeBlock1">ブロック条件を満たしたら直ちにページをブロックする</label>
+							</p>
+							<p class="simplifiable">
+								ブロック開始後、最低 <input id="minBlock1" type="text" size="2" title="最小ブロック時間を設定しない場合は空欄にしてください"> 分
+							</p>
+							<p class="simplifiable">
+								<input id="showKeyword1" type="checkbox">
+								<label for="showKeyword1">一致したキーワードをブロック画面に表示する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="titleOnly1" type="checkbox">
+								<label for="titleOnly1">ページのタイトルのみキーワードを判定する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="delayFirst1" type="checkbox">
+								<label for="delayFirst1">最初にアクセスしたページだけブロックする対象：
+								<select id="delayFirstMode1">
+									<option value="0">サイト</option>
+									<option value="1">ブロックセット</option>
+								</select>
+								待機画面／パスワード画面を使用した場合</label>
+							</p>
+							<p class="simplifiable">
+								サイトのアクセスを許可する時間： <input id="delayAllowMins1" type="text" size="2" title="無期限で許可する場合は空欄にしてください"> 分（待機／パスワード画面使用後）
+							</p>
+							<p>
+								サイトへのアクセスを <input id="delaySecs1" type="text" size="2"> 秒遅延する（待機画面を使用する場合）
+							</p>
+							<p class="simplifiable">
+								<input id="delayAutoLoad1" type="checkbox">
+								<label for="delayAutoLoad1">待機時間が終わったら対象ページを自動的に読み込む</label>
+							</p>
+							<p class="simplifiable">
+								<input id="delayCancel1" type="checkbox">
+								<label for="delayCancel1">待機画面が非アクティブになったらカウントダウンを中止する</label>
+							</p>
+							<p class="simplifiable">
+								ブロックされたページを <input id="reloadSecs1" type="text" size="2"> 秒ごとに再読み込みする（標準画面のみ）
+							</p>
+							<p class="simplifiable">
+								<input id="addHistory1" type="checkbox">
+								<label for="addHistory1">ブロックしたページをブラウザー履歴に追加する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="allowOverride1" type="checkbox">
+								<label for="allowOverride1">このサイト群の一時解除を許可する</label>
+							</p>
+							<p class="simplifiable">
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								<input id="allowOverLock1" type="checkbox">
+								<label for="allowOverLock1">強制ブロック中も一時解除を許可する</label>
+							</p>
+						</fieldset>
+						<p>
+							<button id="resetOpts1" type="button">このセットの設定を初期化</button>
+							<button id="showAdvOpts1" type="button" class="simplifiable">詳細設定を表示</button>
+						</p>
+						<fieldset id="advOpts1">
+							<legend>詳細設定</legend>
+							<p>
+								<strong><em>詳細設定を変更する前に、動作への影響を十分確認してください。</em></strong>
+							</p>
+							<hr>
+							<p>
+								<input id="disable1" type="checkbox">
+								<label for="disable1">このブロックセットを無効にする（動作確認用）</label>
+							</p>
+							<p>
+								<input id="showTimer1" type="checkbox">
+								<label for="showTimer1">このブロックセットの残り時間を表示する</label>
+							</p>
+							<p>
+								<input id="allowRefers1" type="checkbox">
+								<label for="allowRefers1">参照元ページをブロック条件ではなく許可条件として扱う</label>
+							</p>
+							<p>
+								<input id="allowKeywords1" type="checkbox">
+								<label for="allowKeywords1">キーワードをブロック条件ではなく許可条件として扱う</label>
+							</p>
+							<p>
+								ページ読み込み後 <input id="waitSecs1" type="text" size="2"> 秒待ってからブロック条件を判定する
+							</p>
+							<hr>
+							<p>
+								<input id="prevOpts1" type="checkbox">
+								<label for="prevOpts1">ブロック中はこのセットの設定変更を禁止する</label>
+							</p>
+							<p>
+								<input id="prevGenOpts1" type="checkbox">
+								<label for="prevGenOpts1">ブロック中は全般設定へのアクセスを禁止する</label>
+							</p>
+							<p>
+								<input id="prevExts1" type="checkbox">
+								<label for="prevExts1">ブロック中は拡張機能の管理画面へのアクセスを禁止する</label>
+							</p>
+							<p>
+								<input id="prevSettings1" type="checkbox">
+								<label for="prevSettings1">ブロック中はブラウザー設定画面へのアクセスを禁止する</label>
+							</p>
+							<p>
+								<input id="prevOverride1" type="checkbox">
+								<label for="prevOverride1">拡張機能／設定画面にも一時解除を適用する</label>
+							</p>
+							<hr>
+							<p>
+								利用時間の集計期間をずらす： <input id="limitOffset1" type="text" size="2" title="オフセットを設定しない場合は空欄にしてください"> 時間<a href="https://www.proginosko.com/leechblock/faq/time-limit-offset/" target="_blank">機能の説明</a>
+							</p>
+							<hr>
+							<p>
+								<label>URLからサイト一覧を読み込む：</label>
+							</p>
+							<p>
+								<input id="sitesURL1" type="text" size="60" title="ブロックセット番号を渡すには $S、UTCタイムスタンプ（ミリ秒）を渡すには $T を使用します">
+								&nbsp;&nbsp;<a href="https://www.proginosko.com/leechblock/faq/load-from-url/" target="_blank">機能の説明</a>
+							</p>
+							<p>
+								<label>使用方法： <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions" target="_blank">正規表現</a>
+								対象URLに一致する <strong>ブロック用</strong> （サイト一覧の指定より優先）：</label>
+							</p>
+							<p>
+								<input id="regexpBlock1" type="text" size="60">
+								<button id="clearRegExpBlock1" type="button">クリア</button>
+								<button id="genRegExpBlock1" type="button">サイト一覧から生成</button>
+							</p>
+							<p>
+								<label>使用方法： <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions" target="_blank">正規表現</a>
+								対象URLに一致する <strong>許可用</strong> （サイト一覧の例外指定より優先）：</label>
+							</p>
+							<p>
+								<input id="regexpAllow1" type="text" size="60">
+								<button id="clearRegExpAllow1" type="button">クリア</button>
+								<button id="genRegExpAllow1" type="button">サイト一覧から生成</button>
+							</p>
+							<p>
+								<label>使用方法： <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions" target="_blank">正規表現</a>
+								一致判定用 <strong>キーワード</strong> （サイト一覧のキーワード指定より優先）：</label>
+							</p>
+							<p>
+								<input id="regexpKeyword1" type="text" size="60">
+								<button id="clearRegExpKeyword1" type="button">クリア</button>
+								<button id="genRegExpKeyword1" type="button">サイト一覧から生成</button>
+							</p>
+							<p>
+								<input id="ignoreHash1" type="checkbox">
+								<label for="ignoreHash1">URL判定時にフラグメント（#以降）を無視する</label>
+							</p>
+							<hr>
+							<p>
+								<button id="cancelLockdown1" type="button" disabled="disabled">強制ブロックを解除</button>
+							</p>
+						</fieldset>
+					</div>
+					<div id="paneGeneral">
+						<p style="text-align: center;">
+							<button id="simpOptsGen" type="button">簡易設定を表示</button>
+							<button id="fullOptsGen" type="button" style="display: none;">すべての設定を表示</button>
+						</p>
+						<fieldset>
+							<legend>ブロックセット</legend>
+							<p>
+								ブロックセットの数（1～<span id="maxSets">?</span>):
+								<input id="numSets" type="text" size="2" title="既定値: 6">
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>設定画面のアクセス制限</legend>
+							<p>
+								<label>設定画面へのアクセスに必要な認証：</label>
+							</p>
+							<p>
+								<select id="optionsAccess">
+									<option value="0">パスワードやアクセスコードを要求しない</option>
+									<option value="1">パスワードの入力を要求する</option>
+									<option value="2">ランダムな32文字のアクセスコードを要求する</option>
+									<option value="3">ランダムな64文字のアクセスコードを要求する</option>
+									<option value="4">ランダムな128文字のアクセスコードを要求する</option>
+								</select>
+							</p>
+							<p>
+								<label>パスワード：</label>
+								<input id="accessPassword" type="password" size="40">
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								<input id="accessPasswordShow" type="checkbox">
+								<label for="accessPasswordShow">パスワードを表示</label>
+							</p>
+							<p>
+								<input id="hidePassword" type="checkbox">
+								<label for="hidePassword">入力画面でパスワードを隠す</label>
+							</p>
+							<p>
+								<label>次の時間帯は設定画面へのアクセスをすべて禁止する：</label>
+							</p>
+							<p>
+								<input id="accessPreventTimes" type="text" size="60" placeholder="例: 0900-1230,1330-1700">
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>カウントダウンタイマー</legend>
+							<p>
+								<input id="timerVisible" type="checkbox">
+								<label for="timerVisible">ページ上にタイマーを表示する</label>
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								<label>サイズ：</label>
+								<select id="timerSize">
+									<option value="0">小</option>
+									<option value="1">中</option>
+									<option value="2">大</option>
+									<option value="3">特大</option>
+								</select>
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								<label>位置：</label>
+								<select id="timerLocation">
+									<option value="0">左上</option>
+									<option value="1">右上</option>
+									<option value="2">右下</option>
+									<option value="3">左下</option>
+								</select>
+							</p>
+							<p>
+								残り時間が <input id="timerMaxHours" type="text" size="2" title="上限を設定しない場合は空欄にしてください"> 時間
+							</p>
+							<p>
+								<input id="timerBadge" type="checkbox">
+								<label for="timerBadge">残り10分未満の場合は拡張機能アイコン上に表示する</label>
+							</p>
+							<p>
+								<strong>ヒント：</strong> ページ上のタイマーはダブルクリックで一時的に非表示にできます（印刷時など）。
+							</p>
+						</fieldset>
+						<fieldset class="simplifiable">
+							<legend>警告メッセージ</legend>
+							<p>
+								ブロックの <input id="warnSecs" type="text" size="2" title="警告を表示しない場合は空欄にしてください"> 秒前に警告を表示する
+							</p>
+							<p>
+								<input id="warnImmediate" type="checkbox">
+								<label for="warnImmediate">即時ブロックの対象ページにだけ警告を表示する</label>
+							</p>
+						</fieldset>
+						<fieldset class="simplifiable">
+							<legend>一時解除</legend>
+							<p>
+								ブロックを一時解除する時間： <input id="overrideMins" type="text" size="2" title="一時解除の開始時に時間を指定する場合は空欄にしてください"> 分
+							</p>
+							<p>
+								許可する回数の上限： <input id="overrideLimitNum" type="text" size="2" title="上限を設定しない場合は空欄にしてください"> 回／期間：
+								<select id="overrideLimitPeriod">
+									<option value="">&nbsp;</option>
+									<option value="3600">1時間</option>
+									<option value="86400">1日</option>
+									<option value="604800">1週間</option>
+								</select>
+							</p>
+							<p>
+								<label>一時解除に必要な認証：</label>
+							</p>
+							<p>
+								<select id="overrideAccess">
+									<option value="0">パスワードやアクセスコードを要求しない</option>
+									<option value="1">設定画面用パスワードを要求する（上記参照）</option>
+									<option value="2">ランダムな32文字のアクセスコードを要求する</option>
+									<option value="3">ランダムな64文字のアクセスコードを要求する</option>
+									<option value="4">ランダムな128文字のアクセスコードを要求する</option>
+									<option value="8">指定されたアクセスコードを要求する（下記参照）</option>
+									<option value="9">一時解除専用パスワードを要求する（下記参照）</option>
+								</select>
+							</p>
+							<p>
+								<label>指定するアクセスコード：</label>
+								<input id="overrideCode" type="text" size="60">
+							</p>
+							<p>
+								<label>一時解除用パスワード：</label>
+								<input id="overridePassword" type="password" size="20">
+							</p>
+							<p>
+								<input id="overrideConfirm" type="checkbox">
+								<label for="overrideConfirm">一時解除の開始時に確認メッセージを表示する</label>
+							</p>
+							<p>
+								<strong>注意：</strong> 対象のブロックセットで「このサイト群の一時解除を許可する」も有効にしてください。
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>外観</legend>
+							<p>
+								<label>テーマ：</label>
+								<select id="theme">
+									<option value="">標準</option>
+									<option value="light">ライト</option>
+									<option value="dark">ダーク</option>
+									<option value="spruce">スプルース</option>
+								</select>
+							</p>
+							<p class="simplifiable">
+								<label>ブロック／待機／パスワード画面用のカスタムCSS：</label>
+							</p>
+							<p class="simplifiable">
+								<textarea id="customStyle" cols="60" rows="4"></textarea>
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>その他</legend>
+							<p class="simplifiable">
+								<input id="contextMenu" type="checkbox">
+								<label for="contextMenu">右クリックメニューを表示する</label>
+							</p>
+							<p>
+								<input id="matchSubdomains" type="checkbox">
+								<label for="matchSubdomains">www以外も含め、すべてのサブドメインを対象にする</label>
+							</p>
+							<p class="simplifiable">
+								<input id="disableLink" type="checkbox">
+								<label for="disableLink">ブロック画面上の対象ページへのリンクを無効化する</label>
+							</p>
+							<p class="simplifiable">
+								時計を
+								<select id="clockTimeFormat">
+									<option value="0">標準</option>
+									<option value="1">12時間制</option>
+									<option value="2">24時間制</option>
+								</select>
+								で表示する
+							</p>
+							<p class="simplifiable">
+								時計の表示を <input id="clockOffset" type="text" size="4" title="オフセットを設定しない場合は空欄にしてください"> 分ずらす
+								<span id="clockOffsetTime" style="display: none;"></span>
+							</p>
+							<p class="simplifiable">
+								利用時間の急増が <input id="ignoreJumpSecs" type="text" size="4"> 秒
+							</p>
+							<p class="simplifiable">
+								<input id="allFocused" type="checkbox">
+								<label for="allFocused">ブラウザーのウィンドウを常にアクティブとして扱う</label>
+							</p>
+							<p class="simplifiable">
+								<input id="useDocFocus" type="checkbox">
+								<label for="useDocFocus">アクティブタブの計測にドキュメントのフォーカスを使用する（Androidのみ）</label>
+							</p>
+							<p class="simplifiable">
+								<input id="prevPastePassword" type="checkbox">
+								<label for="prevPastePassword">クリップボードからのパスワード貼り付けを禁止する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="accessCodeImage" type="checkbox">
+								<label for="accessCodeImage">アクセスコードを画像で表示する</label>
+							</p>
+							<p id="syncOpts1">
+								<input id="syncStorage" type="checkbox">
+								<label for="syncStorage">設定を同期ストレージに保存する（試験的機能・自己責任）</label>
+							</p>
+							<p class="simplifiable">
+								<input id="allowLBWebsite" type="checkbox">
+								<label for="allowLBWebsite">LeechBlockの公式サイトは常に許可する</label>
+							</p>
+							<p class="simplifiable">
+								<input id="diagMode" type="checkbox">
+								<label for="diagMode">診断モード（ブラウザーのコンソールに出力）</label>
+							</p>
+						</fieldset>
+						<fieldset class="simplifiable">
+							<legend>パフォーマンス</legend>
+							<p>
+								利用時間のデータを <input id="saveSecs" type="text" size="2" title="既定値: 10"> 秒ごとに保存する
+							</p>
+							<p>
+								タブを <input id="processTabsSecs" type="text" size="2" title="既定値: 1"> 秒ごとに処理する
+							</p>
+							<p>
+								<input id="processActiveTabs" type="checkbox">
+								<label for="processActiveTabs">アクティブなタブだけ処理する（多数のタブを開いたときの負荷を軽減）</label>
+							</p>
+						</fieldset>
+						<fieldset>
+							<legend>エクスポート／インポート</legend>
+							<p>
+								<strong>注意：</strong> いずれかのブロックセットで設定画面へのアクセスを禁止している場合、インポートは使用できません。
+							</p>
+							<p>
+								<button id="exportOptions" type="button">設定をテキストファイルに保存</button>
+								<button id="importOptions" type="button">テキストファイルから設定を読み込む</button>
+								<input type="file" id="importFile">
+							</p>
+							<p class="simplifiable">
+								<button id="exportOptionsJSON" type="button">設定をJSONファイルに保存</button>
+							</p>
+							<p>
+								<input id="exportPasswords" type="checkbox">
+								<label for="exportPasswords">エクスポートする設定にパスワードを含める</label>
+							</p>
+							<span id="syncOpts2">
+							<hr>
+							<p>
+								<button id="exportOptionsSync" type="button">設定を同期ストレージへエクスポート</button>
+								<button id="importOptionsSync" type="button">同期ストレージから設定をインポート</button>
+							</p>
+							<p>
+								<input id="autoExportSync" type="checkbox">
+								<label for="autoExportSync">設定保存時に同期ストレージへ自動バックアップする</label>
+							</p>
+							</span>
+						</fieldset>
+					</div>
+					<div id="paneAbout">
+						<p>
+							<a href="https://www.proginosko.com/leechblock/" target="_blank"><img src="/images/leechblock_logo.svg" class="logo" alt="LeechBlock ロゴ" title="LeechBlock"></a>
+						</p>
+						<p>
+							<a href="https://www.proginosko.com/leechblock/" target="_blank">LeechBlock NG</a>
+							は、時間を使いすぎてしまうサイトをブロックするためのツールです。<br>
+							集中したい時間に不要なサイトへのアクセスを制限できます。<br>
+							ブロックしたいサイトと時間帯を設定するだけで使えます。
+						</p>
+						<p><strong>バージョン：</strong> <span id="version">?<span></p>
+						<p><strong>ライセンス：</strong> <a href="http://www.mozilla.org/MPL/2.0/" target="_blank">Mozilla Public License 2.0</a></p>
+						<p><strong>作者：</strong> James Anderson</p>
+						<p><strong>画像制作：</strong> Dario Kolac &amp; Robert Gützkow</p>
+						<p>
+							<strong>ドキュメント：</strong>
+							<a href="https://www.proginosko.com/leechblock/documentation/" target="_blank">https://www.proginosko.com/leechblock/documentation/</a>
+						</p>
+						<p>
+							<strong>設定例：</strong>
+							<a href="https://www.proginosko.com/leechblock/examples/" target="_blank">https://www.proginosko.com/leechblock/examples/</a>
+						</p>
+						<p>
+							<strong>よくある質問：</strong>
+							<a href="https://www.proginosko.com/leechblock/faq/" target="_blank">https://www.proginosko.com/leechblock/faq/</a>
+						</p>
+						<p>
+							<strong>サポート：</strong>
+							<a href="https://www.proginosko.com/leechblock/support/" target="_blank">https://www.proginosko.com/leechblock/support/</a>
+						</p>
+						<p>
+							<strong>更新履歴：</strong>
+							<a href="https://www.proginosko.com/leechblock/version-history/" target="_blank">https://www.proginosko.com/leechblock/version-history/</a>
+						</p>
+						<p>
+							<strong>ソースコード：</strong>
+							<a href="https://github.com/proginosko/LeechBlockNG" target="_blank">Firefox</a> /
+							<a href="https://github.com/proginosko/LeechBlockNG-chrome" target="_blank">Chrome</a> /
+							<a href="https://github.com/proginosko/LeechBlockNG-edge" target="_blank">Edge</a>
+						</p>
+						<p>
+							<strong>協力者：</strong>
+							<a href="https://github.com/proginosko/LeechBlockNG/graphs/contributors?all=1" target="_blank">Firefox</a> /
+							<a href="https://github.com/proginosko/LeechBlockNG-chrome/graphs/contributors?all=1" target="_blank">Chrome</a> /
+							<a href="https://github.com/proginosko/LeechBlockNG-edge/graphs/contributors?all=1" target="_blank">Edge</a>
+						</p>
+						<p>
+							<strong>寄付：</strong>
+							<a href="https://www.paypal.me/JamesNAnderson" target="_blank">https://www.paypal.me/JamesNAnderson</a>
+						</p>
+						<p><button id="openDiagnostics" type="button">診断画面を開く</button></p>
+					</div>
+				</div>
+
+				<p style="text-align: center;">
+					<button id="saveOptions" type="button">設定を保存</button>
+					<button id="saveOptionsClose" type="button">設定を保存して閉じる</button>
+				</p>
+
+			</form>
+
+		</div>
+
+		<div id="alerts" style="display: none;">
+			<div id="alertRetrieveError" title="LeechBlock の設定">
+				<p><strong>エラー：</strong> ブラウザーの保存領域から設定を取得できませんでした。</p>
+			</div>
+			<div id="alertAccessPrevent" title="LeechBlock の設定">
+				<p>次の時間帯は設定画面へのアクセスが禁止されています： <strong><span id="alertAccessPreventTimes"></span></strong></p>
+			</div>
+			<div id="alertBadAccessPreventTimes" title="LeechBlock の設定">
+				<p>設定画面に一切アクセスできなくなるため、時間帯を修正してください。</p>
+			</div>
+			<div id="alertBadTimes" title="LeechBlock の設定">
+				<p>時間帯の形式が正しくありません。24時間制のHHMM-HHMM形式で入力し、複数ある場合はカンマまたは空白で区切ってください。</p>
+			</div>
+			<div id="alertBadTimeLimit" title="LeechBlock の設定">
+				<p>利用時間の上限には正の数値を入力してください。</p>
+			</div>
+			<div id="alertBadTimeLimitOffset" title="LeechBlock の設定">
+				<p>集計期間のずらし幅には0以外の整数を入力してください。</p>
+			</div>
+			<div id="alertBadClockOffset" title="LeechBlock の設定">
+				<p>時計のずらし幅には0以外の整数を入力してください。</p>
+			</div>
+			<div id="alertBadSeconds" title="LeechBlock の設定">
+				<p>秒数には正の整数を入力してください。</p>
+			</div>
+			<div id="alertBadMinutes" title="LeechBlock の設定">
+				<p>分数には正の整数を入力してください。</p>
+			</div>
+			<div id="alertBadHours" title="LeechBlock の設定">
+				<p>時間数には正の整数を入力してください。</p>
+			</div>
+			<div id="alertBadOverrideLimitNum" title="LeechBlock の設定">
+				<p>一時解除の回数には正の整数を入力してください。</p>
+			</div>
+			<div id="alertBadBlockURL" title="LeechBlock の設定">
+				<p>ブロック画面のURLを省略せずに正しい形式で入力してください。</p>
+			</div>
+			<div id="alertBadNumSets" title="LeechBlock の設定">
+				<p>ブロックセット数には正の整数を入力してください。</p>
+			</div>
+			<div id="alertNoImportFile" title="LeechBlock の設定">
+				<p>読み込む設定ファイルを選択してください。</p>
+			</div>
+			<div id="alertImportError" title="LeechBlock の設定">
+				<p><strong>エラー：</strong> ファイルから設定を読み込めませんでした。</p>
+			</div>
+			<div id="alertImportSyncError" title="LeechBlock の設定">
+				<p><strong>エラー：</strong> 同期ストレージから設定を読み込めませんでした。</p>
+			</div>
+			<div id="alertImportSuccess" title="LeechBlock の設定">
+				<p>設定を読み込みました。</p>
+				<p><strong>注意：</strong> 読み込んだ設定を反映するには、<strong>設定を保存</strong>ボタンをクリックしてください。</p>
+			</div>
+			<div id="alertExportError" title="LeechBlock の設定">
+				<p><strong>エラー：</strong> エクスポートした設定をダウンロードできませんでした。</p>
+			</div>
+			<div id="alertExportSyncError" title="LeechBlock の設定">
+				<p><strong>エラー：</strong> 同期ストレージに設定を保存できませんでした。</p>
+			</div>
+			<div id="alertExportSuccess" title="LeechBlock の設定">
+				<p>設定をエクスポートしました。</p>
+			</div>
+			<div id="alertLockdownCancel" title="LeechBlock の設定">
+				<p>強制ブロックを解除しました。</p>
+			</div>
+			<div id="alertResetOptions" title="LeechBlock の設定">
+				<p>このブロックセットの設定を初期化しました。</p>
+				<p><strong>注意：</strong> 初期化を反映するには、<strong>設定を保存</strong>ボタンをクリックしてください。</p>
+			</div>
+		</div>
+
+		<div id="prompts" style="display: none;">
+			<div id="promptPassword" title="LeechBlock の設定">
+				<p>設定画面にアクセスするためのパスワードを入力してください：</p>
+				<p><input id="promptPasswordInput" type="text" size="60"></p>
+			</div>
+			<div id="promptAccessCode" title="LeechBlock の設定">
+				<p>設定画面にアクセスするため、次のコードを入力してください：</p>
+				<p id="promptAccessCodeText"></p>
+				<p id="promptAccessCodeImage">
+					<canvas id="promptAccessCodeCanvas"></canvas>
+				</p>
+				<p><input id="promptAccessCodeInput" type="text" size="64"></p>
+			</div>
+		</div>
+
+		<script src="/jquery-ui/external/jquery/jquery.js"></script>
+		<script src="/jquery-ui/jquery-ui.min.js"></script>
+		<script src="/common.js"></script>
+		<script src="/options.js"></script>
+
+	</body>
+
+</html>

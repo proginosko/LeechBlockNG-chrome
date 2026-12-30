@@ -29,7 +29,7 @@ function initForm(numSets) {
 	let blockSetHTML = $("#blockSets").html();
 	for (let set = 2; set <= gNumSets; set++) {
 		let nextSetHTML = blockSetHTML
-				.replace(/(Block Set) 1/g, `$1 ${set}`)
+				.replace(/(Block Set|ブロックセット) 1/g, `$1 ${set}`)
 				.replace(/(id|for)="(\w+)1"/g, `$1="$2${set}"`);
 		$("#blockSets").append(nextSetHTML);
 	}

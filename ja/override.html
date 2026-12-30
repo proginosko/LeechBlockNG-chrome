@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>LeechBlock：一時解除</title>
+		<link href="/jquery-ui/jquery-ui.min.css" rel="stylesheet">
+		<link href="/options.css" rel="stylesheet">
+		<link href="/icons/leechblock32.ico" rel="icon" type="image/x-icon">
+		<link href="/icons/leechblock32.ico" rel="shortcut icon" type="image/x-icon">
+		<link id="themeLink" rel="stylesheet">
+	</head>
+
+	<body>
+
+		<div id="form-container">
+
+			<form id="form" style="display: none;" action="javascript: void(0);">
+
+				<fieldset class="ui-widget ui-widget-content">
+					<legend>LeechBlock：一時解除</legend>
+					<p>
+						ブロックを一時解除する時間： <input id="mins" type="text" size="2"> 分
+					</p>
+				</fieldset>
+
+				<p style="text-align: center;">
+					<button id="activate" type="submit">一時解除を開始</button>
+					<button id="cancel" type="button">キャンセル</button>
+				</p>
+
+			</form>
+
+		</div>
+
+		<div id="alerts" style="display: none;">
+			<div id="alertRetrieveError" title="LeechBlock：一時解除">
+				<p><strong>エラー：</strong> ブラウザーの保存領域から設定を取得できませんでした。</p>
+			</div>
+			<div id="alertLimitReached" title="LeechBlock：一時解除">
+				<p>一時解除の上限 <strong><span id="alertLimitNum"></span></strong> 回 <span id="alertLimitReachedPeriod"></span>.</p>
+			</div>
+			<div id="alertNoDuration" title="LeechBlock：一時解除">
+				<p>一時解除の継続時間は0より大きくしてください。</p>
+			</div>
+			<div id="alertOverrideActivated" title="LeechBlock：一時解除">
+				<p>一時解除を開始しました。次の時刻までブロックしません： <strong><span id="alertOverrideEndTime"></span></strong>。</p>
+				<p id="alertOverrideNoSets"><strong>注意：</strong> 次の設定が有効なブロックセットがないため、一時解除は機能しません：<br>「このサイト群の一時解除を許可する」</p>
+				<p id="alertOverrideSets" style="display: none;">一時解除するブロックセット： <span id="alertOverrideSetList"></span></p>
+				<p id="alertOverrideLimit" style="display: none;">残りの一時解除可能回数： <strong><span id="alertLimitLeft"></span></strong> 回 <span id="alertLimitPeriod"></span>.</p>
+			</div>
+		</div>
+
+		<div id="prompts" style="display: none;">
+			<div id="promptPassword" title="LeechBlock：一時解除">
+				<p>一時解除用パスワードを入力してください：</p>
+				<p><input id="promptPasswordInput" type="text" size="60"></p>
+			</div>
+			<div id="promptAccessCode" title="LeechBlock：一時解除">
+				<p>一時解除用コードを入力してください：</p>
+				<p id="promptAccessCodeText"></p>
+				<p id="promptAccessCodeImage">
+					<canvas id="promptAccessCodeCanvas"></canvas>
+				</p>
+				<p><input id="promptAccessCodeInput" type="text" size="64"></p>
+			</div>
+		</div>
+
+		<script src="/jquery-ui/external/jquery/jquery.js"></script>
+		<script src="/jquery-ui/jquery-ui.min.js"></script>
+	    <script src="/common.js"></script>
+	    <script src="/override.js"></script>
+
+	</body>
+
+</html>
