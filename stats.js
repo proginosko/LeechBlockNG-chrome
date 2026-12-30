@@ -28,7 +28,7 @@ function initForm(numSets) {
 	let rowHTML = $("#statsRow1").html();
 	for (let set = 2; set <= gNumSets; set++) {
 		let nextRowHTML = rowHTML
-				.replace(/(Block Set) 1/g, `$1 ${set}`)
+				.replace(/(Block Set|ブロックセット) 1/g, `$1 ${set}`)
 				.replace(/id="(\w+)1"/g, `id="$1${set}"`);
 		$("#statsTable").append(`<tr id="statsRow${set}">${nextRowHTML}</tr>`);
 	}

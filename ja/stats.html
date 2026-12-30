@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>LeechBlock：利用統計</title>
+		<link href="/jquery-ui/jquery-ui.min.css" rel="stylesheet">
+		<link href="/options.css" rel="stylesheet">
+		<link href="/icons/leechblock32.ico" rel="icon" type="image/x-icon">
+		<link href="/icons/leechblock32.ico" rel="shortcut icon" type="image/x-icon">
+		<link id="themeLink" rel="stylesheet">
+	</head>
+
+	<body>
+
+		<div id="form-container">
+
+			<form id="form" style="display: none;">
+
+				<fieldset class="ui-widget ui-widget-content">
+					<legend>LeechBlock：利用統計</legend>
+					<table id="statsTable" border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+						<tr id="statsRow0">
+							<th>ブロックセット</th>
+							<th>計測開始日時</th>
+							<th>利用時間<br>開始からの合計</th>
+							<th>利用時間<br>週あたり</th>
+							<th>利用時間<br>日あたり</th>
+							<th>期間内の残り時間<br>利用制限期間</th>
+							<th>繰り越し時間</th>
+							<th>強制ブロック<br>終了時刻</th>
+							<th><button id="restartAll" type="button">すべての計測を再開</button></th>
+						</tr>
+						<tr id="statsRow1">
+							<td id="blockSetName1">ブロックセット 1</td>
+							<td id="startTime1">該当なし</td>
+							<td id="totalTime1">該当なし</td>
+							<td id="perWeekTime1">該当なし</td>
+							<td id="perDayTime1">該当なし</td>
+							<td id="timeLeft1">該当なし</td>
+							<td id="rolloverTime1">該当なし</td>
+							<td id="ldEndTime1">該当なし</td>
+							<td><button id="restart1" type="button">計測を再開</button></td>
+						</tr>
+					</table>
+				</fieldset>
+
+			</form>
+
+		</div>
+
+		<script src="/jquery-ui/external/jquery/jquery.js"></script>
+		<script src="/jquery-ui/jquery-ui.min.js"></script>
+		<script src="/common.js"></script>
+		<script src="/stats.js"></script>
+
+	</body>
+
+</html>

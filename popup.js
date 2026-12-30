@@ -55,7 +55,8 @@ function openStats() {
 // Open extension page (either create new tab or activate existing tab)
 //
 function openExtensionPage(url) {
-	let fullURL = browser.runtime.getURL(url);
+	let localizedURL = browser.i18n.getMessage("localePath") === "/ja/" ? "ja/" + url : url;
+	let fullURL = browser.runtime.getURL(localizedURL);
 
 	browser.tabs.query({ url: fullURL }).then(onGot, onError);
 

@@ -54,7 +54,7 @@ function refreshPage() {
 		// Update drop-down list of block sets
 		let blockSetHTML = "";
 		for (let set = 1; set <= numSets; set++) {
-			blockSetHTML += `<option value="${set}">Block Set ${set}`;
+			blockSetHTML += `<option value="${set}">${browser.i18n.getMessage("localePath") === "/ja/" ? "ブロックセット" : "Block Set"} ${set}`;
 			let setName = options[`setName${set}`];
 			if (setName) {
 				blockSetHTML += ` (${setName})`;

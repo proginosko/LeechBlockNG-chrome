@@ -83,9 +83,10 @@ function testURL() {
 	for (let set = 1; set <= numSets; set++) {
 		// Add header
 		let setName = gOptions[`setName${set}`];
+		let setLabel = browser.i18n.getMessage("localePath") === "/ja/" ? "ブロックセット" : "Block Set";
 		let header = setName
-			? `====== Block Set ${set} (${setName})\n`
-			: `====== Block Set ${set}\n`;
+			? `====== ${setLabel} ${set} (${setName})\n`
+			: `====== ${setLabel} ${set}\n`;
 		results += header;
 
 		// Add result for block

@@ -65,7 +65,7 @@ function initForm(numSets) {
 	let setHTML = $("#blockSet1").html();
 	for (let set = 2; set <= gNumSets; set++) {
 		let nextTabHTML = tabHTML
-				.replace(/(Block Set) 1/g, `$1 ${set}`)
+				.replace(/(Block Set|ブロックセット) 1/g, `$1 ${set}`)
 				.replace(/(id|href)="(#?\w+)1"/g, `$1="$2${set}"`);
 		let nextSetHTML = setHTML
 				.replace(/(id|for)="(\w+)1"/g, `$1="$2${set}"`);
@@ -225,7 +225,7 @@ function showSimplifiedOptions(simplify) {
 // Update block set name on tab
 //
 function updateBlockSetName(set, name) {
-	getElement(`blockSetName${set}`).innerText = name ? name : `Block Set ${set}`;
+	getElement(`blockSetName${set}`).innerText = name ? name : `${browser.i18n.getMessage("localePath") === "/ja/" ? "ブロックセット" : "Block Set"} ${set}`;
 }
 
 // Update show/hide password page options
@@ -1111,7 +1111,7 @@ function importOptionsSync(event) {
 // Open diagnostics page
 //
 function openDiagnostics() {
-	let fullURL = browser.runtime.getURL("diagnostics.html");
+	let fullURL = browser.runtime.getURL(browser.i18n.getMessage("localePath") === "/ja/" ? "ja/diagnostics.html" : "diagnostics.html");
 
 	browser.tabs.create({ url: fullURL });
 }
@@ -1318,7 +1318,7 @@ function initAccessControlPrompt(prompt) {
 				input.focus();
 			}
 		},
-		Cancel: function () {
+		[browser.i18n.getMessage("localePath") === "/ja/" ? "キャンセル" : "Cancel"]: function () {
 			$(`#${prompt}`).dialog("close");
 		}
 	};

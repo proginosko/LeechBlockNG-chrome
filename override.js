@@ -4,11 +4,17 @@
 
 const browser = chrome;
 
-const LIMIT_PERIOD = {
-	"3600": "this hour",
-	"86400": "today",
-	"604800": "this week"
-};
+const LIMIT_PERIOD = browser.i18n.getMessage("localePath") === "/ja/"
+	? {
+		"3600": "この1時間",
+		"86400": "本日",
+		"604800": "今週"
+	}
+	: {
+		"3600": "this hour",
+		"86400": "today",
+		"604800": "this week"
+	};
 
 function log(message) { console.log("[LBNG] " + message); }
 function warn(message) { console.warn("[LBNG] " + message); }
@@ -100,9 +106,9 @@ function initializePage() {
 			if (options[`allowOverride${set}`]) {
 				let setName = options[`setName${set}`];
 				if (setName) {
-					gOverrideSetNames.push(`Block Set ${set} (${setName})`);
+					gOverrideSetNames.push(`${browser.i18n.getMessage("localePath") === "/ja/" ? "ブロックセット" : "Block Set"} ${set} (${setName})`);
 				} else {
-					gOverrideSetNames.push(`Block Set ${set}`);
+					gOverrideSetNames.push(`${browser.i18n.getMessage("localePath") === "/ja/" ? "ブロックセット" : "Block Set"} ${set}`);
 				}
 			}
 		}
@@ -330,7 +336,7 @@ function initAccessControlPrompt(prompt) {
 				input.focus();
 			}
 		},
-		Cancel: function () {
+		[browser.i18n.getMessage("localePath") === "/ja/" ? "キャンセル" : "Cancel"]: function () {
 			$(`#${prompt}`).dialog("close");
 		}
 	};
